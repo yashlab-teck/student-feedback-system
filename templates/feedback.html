@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Feedback{% endblock %}
+{% block content %}
+<h2>Feedback: {{ course.name }}</h2>
+<p class="muted">Faculty: {{ course.faculty }} &nbsp;|&nbsp; 1 = Poor, 5 = Excellent</p>
+<form method="post" class="card" id="fbform">
+  {% for key, label in fields %}
+  <div class="q">
+    <span class="ql">{{ label }}</span>
+    <div class="rating">
+      {% for i in range(1, 6) %}
+        <input type="radio" id="{{ key }}{{ i }}" name="{{ key }}" value="{{ i }}" required>
+        <label for="{{ key }}{{ i }}">{{ i }}</label>
+      {% endfor %}
+    </div>
+  </div>
+  {% endfor %}
+  <label class="ql" for="comments">Comments (optional)</label>
+  <textarea name="comments" id="comments" maxlength="500" rows="4"></textarea>
+  <small class="muted"><span id="count">0</span>/500</small>
+  <div><button class="btn" type="submit">Submit feedback</button></div>
+</form>
+{% endblock %}

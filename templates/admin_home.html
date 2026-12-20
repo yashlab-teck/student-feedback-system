@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Admin Dashboard{% endblock %}
+{% block content %}
+<h2>Admin Dashboard</h2>
+<div class="grid stats">
+  <div class="card"><h3>{{ stats.students }}</h3><p>Students</p></div>
+  <div class="card"><h3>{{ stats.courses }}</h3><p>Courses</p></div>
+  <div class="card"><h3>{{ stats.feedbacks }}</h3><p>Feedback responses</p></div>
+</div>
+<table>
+  <tr><th>Course</th><th>Faculty</th><th>Responses</th><th>Avg overall</th><th></th></tr>
+  {% for c, n, avg in rows %}
+  <tr>
+    <td>{{ c.name }}</td><td>{{ c.faculty }}</td><td>{{ n }}</td>
+    <td>{{ avg if avg is not none else '—' }}</td>
+    <td><a href="{{ url_for('admin_results', course_id=c.id) }}">View results</a></td>
+  </tr>
+  {% endfor %}
+</table>
+{% endblock %}

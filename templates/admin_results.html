@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Results{% endblock %}
+{% block content %}
+<h2>Results: {{ course.name }}</h2>
+<p class="muted">Faculty: {{ course.faculty }} | Responses: {{ feedbacks|length }}</p>
+<div class="card">
+  {% for label, avg in averages %}
+  <div class="bar-row">
+    <span>{{ label }}</span>
+    <div class="bar"><div class="fill" style="width: {{ avg / 5 * 100 }}%"></div></div>
+    <strong>{{ avg }}/5</strong>
+  </div>
+  {% endfor %}
+</div>
+<h3>Comments</h3>
+<ul class="comments">
+  {% for f in feedbacks if f.comments %}
+    <li>{{ f.comments }}</li>
+  {% else %}
+    <li class="muted">No comments yet.</li>
+  {% endfor %}
+</ul>
+<a href="{{ url_for('admin_home') }}">← Back</a>
+{% endblock %}

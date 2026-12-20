@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Manage Courses{% endblock %}
+{% block content %}
+<h2>Manage Courses</h2>
+<form method="post" class="card inline">
+  <input type="text" name="name" placeholder="Course name" required>
+  <input type="text" name="faculty" placeholder="Faculty name" required>
+  <button class="btn" type="submit">Add course</button>
+</form>
+<table>
+  <tr><th>Course</th><th>Faculty</th><th></th></tr>
+  {% for c in courses %}
+  <tr>
+    <td>{{ c.name }}</td><td>{{ c.faculty }}</td>
+    <td>
+      <form method="post" action="{{ url_for('delete_course', course_id=c.id) }}"
+            onsubmit="return confirm('Delete this course and its feedback?');">
+        <button class="btn danger" type="submit">Delete</button>
+      </form>
+    </td>
+  </tr>
+  {% endfor %}
+</table>
+{% endblock %}

@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: student-feedback-system
+    runtime: docker
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: SECRET_KEY
+        generateValue: true
+      - key: ADMIN_PASSWORD
+        sync: false
+      # Optional: set DATABASE_URL to an external MySQL, e.g.
+      # mysql+pymysql://user:pass@host:3306/dbname  (defaults to SQLite if unset)
+      - key: DATABASE_URL
+        sync: false

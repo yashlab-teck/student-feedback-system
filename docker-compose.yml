@@ -1,0 +1,30 @@
+services:
+  db:
+    image: mysql:8.0
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpass
+      MYSQL_DATABASE: feedback_db
+      MYSQL_USER: feedback
+      MYSQL_PASSWORD: feedbackpass
+    volumes:
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-prootpass"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  web:
+    build: .
+    ports:
+      - "5000:5000"
+    environment:
+      DATABASE_URL: mysql+pymysql://feedback:feedbackpass@db:3306/feedback_db
+      SECRET_KEY: change-this-in-production
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  mysql_data:

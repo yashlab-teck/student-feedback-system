@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}My Courses{% endblock %}
+{% block content %}
+<h2>Courses available for feedback</h2>
+<div class="grid">
+  {% for c in courses %}
+  <div class="card">
+    <h3>{{ c.name }}</h3>
+    <p class="muted">Faculty: {{ c.faculty }}</p>
+    {% if c.id in done %}
+      <span class="badge ok">Feedback submitted ✔</span>
+    {% else %}
+      <a class="btn" href="{{ url_for('feedback', course_id=c.id) }}">Give feedback</a>
+    {% endif %}
+  </div>
+  {% else %}
+  <p>No courses have been added yet.</p>
+  {% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <h1>Your voice improves teaching.</h1>
+  <p>Semester V, Section 5CSE42 – rate your courses and faculty quickly and securely.</p>
+  <a class="btn" href="{{ url_for('register') }}">Get started</a>
+  <a class="btn secondary" href="{{ url_for('login') }}">Login</a>
+</section>
+{% endblock %}
